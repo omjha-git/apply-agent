@@ -1,11 +1,16 @@
-const API_URL = "http://localhost:5000";
+const API_URL = "http://localhost:5000/api";
 
 export const checkHealth = async () => {
-  const response = await fetch(`${API_URL}/api/health`);
+  try {
+    const response = await fetch(`${API_URL}/health`);
 
-  if (!response.ok) {
-    throw new Error("Backend request failed");
+    if (!response.ok) {
+      throw new Error("Backend health check failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("API Error:", error);
+    throw error;
   }
-
-  return response.json();
 };
